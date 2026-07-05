@@ -1,0 +1,21 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "login", "username": "admin", "password": "password" },
+    {
+      "step": "installTheme",
+      "themeZipFile": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/BMeyendriesch/amtsbrueder-wp-test/main/amtsbrueder.zip"
+      }
+    },
+    { "step": "activateTheme", "themeFolderName": "amtsbrueder" },
+    {
+      "step": "runPHP",
+      "code": "<?php $ps=['/wordpress/wp-load.php','wp-load.php',__DIR__.'/wp-load.php']; foreach($ps as $p){ if(@file_exists($p)){ require_once $p; break; } } if(function_exists('wp_insert_post')){ $rows=[['Fruehschoppen zum Stadtfest','+3 weeks','Sulingen','Chansons - Folk - Oldies - open air'],['Unverschaemte Freude am Leben','+6 weeks','Muenster','mit dem Oberschliesser Manni Kehr'],['Benefiz-Kulturabend','+10 weeks','Heiligenloh','Mitsingen ist erwuenscht']]; foreach($rows as $r){ $id=wp_insert_post(['post_type'=>'termin','post_title'=>$r[0],'post_status'=>'publish']); if($id && !is_wp_error($id)){ update_post_meta($id,'_amts_datum',date('Y-m-d',strtotime($r[1]))); update_post_meta($id,'_amts_ort',$r[2]); update_post_meta($id,'_amts_zusatz',$r[3]); } } }"
+    }
+  ]
+}

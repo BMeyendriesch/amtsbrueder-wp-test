@@ -7,7 +7,7 @@
     { "step": "login", "username": "admin", "password": "password" },
     {
       "step": "installTheme",
-      "themeZipFile": {
+      "themeData": {
         "resource": "url",
         "url": "https://raw.githubusercontent.com/BMeyendriesch/amtsbrueder-wp-test/main/amtsbrueder.zip"
       }
